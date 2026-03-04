@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Club de Regatas Vasco da Gama — Uma Lenda Imortal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --red: #c41e3a;
+    --cream: #f0e8d0;
+    --gray: #2a2a2a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--black);
+    color: var(--white);
+    font-family: 'Crimson Text', Georgia, serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 60%, #1a1200 0%, var(--black) 70%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(201,168,76,0.03) 80px, rgba(201,168,76,0.03) 81px),
+      repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(201,168,76,0.03) 80px, rgba(201,168,76,0.03) 81px);
+  }
+
+  .hero-cruz {
+    font-size: clamp(120px, 20vw, 220px);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(201,168,76,0.15);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: pulse-cruz 6s ease-in-out infinite;
+    user-select: none;
+  }
+
+  @keyframes pulse-cruz {
+    0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.03); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    animation: fadeUp 1.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.5em;
+    font-size: 0.85rem;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(3rem, 8vw, 8rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+
+  .hero-title span {
+    display: block;
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-subtitle {
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    font-style: italic;
+    color: rgba(245,240,232,0.6);
+    margin-top: 2rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0;
+    animation: fadeUp 1s 0.8s ease both;
+  }
+
+  .hero-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 15vw, 14rem);
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(201,168,76,0.2);
+    position: absolute;
+    bottom: -2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+  }
+
+  .scroll-cta {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(201,168,76,0.6);
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.3em;
+    font-size: 0.7rem;
+    opacity: 0;
+    animation: fadeUp 1s 1.4s ease both;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: grow-line 2s 2s ease both, flicker 2s 4s ease-in-out infinite;
+  }
+
+  @keyframes grow-line {
+    from { height: 0; opacity: 0; }
+    to { height: 50px; opacity: 1; }
+  }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0 2rem;
+    margin: 4rem auto;
+    max-width: 900px;
+  }
+
+  .divider-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+  .divider-diamond {
+    width: 10px; height: 10px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.4em;
+    font-size: 0.75rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.2rem, 5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-title em { color: var(--gold); font-style: italic; }
+
+  /* ── FUNDAÇÃO ── */
+  .fundacao-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  @media (max-width: 700px) { .fundacao-grid { grid-template-columns: 1fr; } }
+
+  .fundacao-text p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.8);
+    margin-bottom: 1.5rem;
+  }
+
+  .fundacao-text p strong { color: var(--gold-light); font-weight: 600; }
+
+  .big-date {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 12vw, 10rem);
+    line-height: 0.85;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--gold);
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .fundacao-visual {
+    text-align: center;
+    position: relative;
+  }
+
+  .escudo-svg {
+    width: min(280px, 80vw);
+    filter: drop-shadow(0 0 40px rgba(201,168,76,0.3));
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  /* ── TIMELINE ── */
+  .timeline-section { background: none; }
+
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.1));
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 0 0 3.5rem 2.5rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 8px;
+    width: 9px; height: 9px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(201,168,76,0.7);
+  }
+
+  .timeline-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-event {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-desc {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.65);
+  }
+
+  /* ── MANIFESTO RACE ── */
+  .manifesto {
+    background: linear-gradient(135deg, #1a0a00, #0d0800);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    padding: 5rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto;
+    max-width: 1100px;
+  }
+
+  @media (max-width: 600px) { .manifesto { padding: 3rem 1.5rem; } }
+
+  .manifesto::before {
+    content: '✠';
+    position: absolute;
+    font-size: 400px;
+    color: rgba(201,168,76,0.03);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .manifesto blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--white);
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+  }
+
+  .manifesto blockquote::before {
+    content: '"';
+    font-size: 8rem;
+    line-height: 0;
+    color: rgba(201,168,76,0.2);
+    position: absolute;
+    top: 3rem; left: -1rem;
+    font-family: Georgia, serif;
+  }
+
+  .manifesto cite {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.3em;
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  /* ── TÍTULOS ── */
+  .titulos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .titulo-card {
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .titulo-card:hover {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .titulo-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--gold);
+    display: block;
+  }
+
+  .titulo-name {
+    font-family: 'Crimson Text', serif;
+    font-size: 1rem;
+    color: rgba(245,240,232,0.7);
+    margin-top: 0.5rem;
+    line-height: 1.3;
+  }
+
+  /* ── LENDAS ── */
+  .lendas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 2rem;
+  }
+
+  .lenda-card {
+    border-top: 2px solid var(--gold);
+    padding-top: 1.5rem;
+    transition: transform 0.3s;
+  }
+
+  .lenda-card:hover { transform: translateY(-5px); }
+
+  .lenda-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .lenda-pos {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.25em;
+    font-size: 0.7rem;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .lenda-desc {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.65);
+  }
+
+  /* ── ESTADIO ── */
+  .estadio-block {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  @media (max-width: 700px) { .estadio-block { grid-template-columns: 1fr; } }
+
+  .estadio-visual {
+    position: relative;
+  }
+
+  .estadio-box {
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 3rem 2rem;
+    text-align: center;
+    background: linear-gradient(145deg, #120800, #0a0a0a);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .estadio-box::after {
+    content: 'SÃO JANUÁRIO';
+    position: absolute;
+    bottom: -0.5rem; right: 0.5rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: rgba(201,168,76,0.06);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .estadio-icon {
+    font-size: 5rem;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .estadio-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .estadio-cap {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.3em;
+    font-size: 0.75rem;
+    color: rgba(245,240,232,0.5);
+    margin-top: 0.5rem;
+  }
+
+  .estadio-text p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.75);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── RESISTÊNCIA SOCIAL ── */
+  .resistencia {
+    background: #0d0100;
+    border-left: 3px solid var(--red);
+    padding: 3rem 3rem 3rem 3.5rem;
+    margin: 4rem auto;
+    max-width: 800px;
+  }
+
+  .resistencia-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ff6b6b;
+    margin-bottom: 1rem;
+  }
+
+  .resistencia p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.75);
+    margin-bottom: 1rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 4rem 2rem;
+    text-align: center;
+    background: #050505;
+  }
+
+  .footer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-sub {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.5em;
+    font-size: 0.7rem;
+    color: rgba(245,240,232,0.3);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+    backdrop-filter: blur(4px);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.25em;
+    font-size: 0.7rem;
+    color: rgba(245,240,232,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem; }
+    .nav-links { display: none; }
+  }
+
+  /* ── FAIXA CORRENDO ── */
+  .ticker-wrap {
+    overflow: hidden;
+    background: var(--gold);
+    padding: 0.7rem 0;
+  }
+
+  .ticker {
+    display: flex;
+    gap: 0;
+    white-space: nowrap;
+    animation: ticker-move 30s linear infinite;
+  }
+
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    color: var(--black);
+    padding: 0 3rem;
+  }
+
+  @keyframes ticker-move {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">CR Vasco da Gama</span>
+  <ul class="nav-links">
+    <li><a href="#historia">História</a></li>
+    <li><a href="#titulos">Títulos</a></li>
+    <li><a href="#lendas">Lendas</a></li>
+    <li><a href="#estadio">Estádio</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-cruz">✠</div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Fundado em 21 de agosto de 1898</p>
+    <h1 class="hero-title">
+      Club de Regatas
+      <span>Vasco da Gama</span>
+    </h1>
+    <p class="hero-subtitle">Gigante da colina. Força, raça e história numa cruz que nunca se apaga.</p>
+  </div>
+  <div class="hero-year">1898</div>
+  <div class="scroll-cta">
+    DESCUBRA A HISTÓRIA
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item">✠ GIGANTE DA COLINA</span>
+    <span class="ticker-item">✠ CAMPEÃO BRASILEIRO</span>
+    <span class="ticker-item">✠ CAMPEÃO SUL-AMERICANO</span>
+    <span class="ticker-item">✠ CAMPEÃO MUNDIAL 1998</span>
+    <span class="ticker-item">✠ SÃO JANUÁRIO</span>
+    <span class="ticker-item">✠ FORÇA VASCO</span>
+    <span class="ticker-item">✠ GIGANTE DA COLINA</span>
+    <span class="ticker-item">✠ CAMPEÃO BRASILEIRO</span>
+    <span class="ticker-item">✠ CAMPEÃO SUL-AMERICANO</span>
+    <span class="ticker-item">✠ CAMPEÃO MUNDIAL 1998</span>
+    <span class="ticker-item">✠ SÃO JANUÁRIO</span>
+    <span class="ticker-item">✠ FORÇA VASCO</span>
+  </div>
+</div>
+
+<!-- FUNDAÇÃO -->
+<section id="historia">
+  <div class="fundacao-grid">
+    <div class="fundacao-text reveal">
+      <span class="section-label">Origens</span>
+      <h2 class="section-title">O Nascimento de um <em>Gigante</em></h2>
+      <p>No coração da colina de São Januário, em <strong>21 de agosto de 1898</strong>, imigrantes portugueses fundaram um clube de remo na Baía de Guanabara. Queriam mais do que remar — queriam pertencer.</p>
+      <p>O nome homenageia <strong>Vasco da Gama</strong>, o navegador que abriu o caminho marítimo para a Índia em 1498 — um símbolo de coragem, perseverança e desbravamento.</p>
+      <p>Em pouco tempo, o clube expandiu suas atividades para o futebol e se tornou um dos maiores e mais populares clubes do Brasil, com uma torcida fiel espalhada por todo o país.</p>
+    </div>
+    <div class="fundacao-visual reveal">
+      <!-- SVG Escudo Simplificado -->
+      <svg class="escudo-svg" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Sombra -->
+        <ellipse cx="100" cy="235" rx="60" ry="6" fill="rgba(201,168,76,0.15)"/>
+        <!-- Escudo base -->
+        <path d="M100 10 L180 45 L180 140 Q180 210 100 235 Q20 210 20 140 L20 45 Z" fill="#0a0a0a" stroke="#c9a84c" stroke-width="2.5"/>
+        <!-- Fundo branco interno -->
+        <path d="M100 20 L170 52 L170 138 Q170 200 100 222 Q30 200 30 138 L30 52 Z" fill="#1a1a1a"/>
+        <!-- Cruz negra (dois retângulos) -->
+        <rect x="88" y="40" width="24" height="140" fill="#0a0a0a" rx="1"/>
+        <rect x="35" y="95" width="130" height="24" fill="#0a0a0a" rx="1"/>
+        <!-- Divisão diagonal branca/preta nos quadrantes -->
+        <!-- Q1 topo-esquerdo: branco -->
+        <path d="M35 52 L88 52 L88 95 L35 95 Z" fill="#f5f0e8"/>
+        <!-- Q2 topo-direito: preto -->
+        <path d="M112 52 L170 52 L170 95 L112 95 Z" fill="#0a0a0a"/>
+        <!-- Q3 baixo-esquerdo: preto -->
+        <path d="M35 119 L88 119 L88 175 Q60 190 35 175 Z" fill="#0a0a0a"/>
+        <!-- Q4 baixo-direito: branco -->
+        <path d="M112 119 L170 119 L170 175 Q145 190 112 175 Z" fill="#f5f0e8"/>
+        <!-- Borda dourada -->
+        <path d="M100 10 L180 45 L180 140 Q180 210 100 235 Q20 210 20 140 L20 45 Z" fill="none" stroke="#c9a84c" stroke-width="3"/>
+        <!-- Estrelas douradas (títulos) -->
+        <text x="100" y="8" text-anchor="middle" font-size="10" fill="#c9a84c">★ ★ ★ ★</text>
+        <!-- VdG lettering -->
+        <text x="100" y="240" text-anchor="middle" font-size="7" fill="rgba(201,168,76,0.6)" font-family="Georgia, serif" letter-spacing="3">VASCO DA GAMA</text>
+      </svg>
+      <span class="big-date" style="margin-top:1.5rem;">1898</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+<!-- RESISTÊNCIA SOCIAL -->
+<div class="resistencia reveal">
+  <p class="resistencia-title">✊ O Clube da Resistência</p>
+  <p>Em 1924, o futebol brasileiro era marcado pelo elitismo e pelo racismo. Os grandes clubes do Rio expulsavam jogadores negros e pobres de suas fileiras.</p>
+  <p>O Vasco fez o oposto. Campeão carioca com um elenco multirracial, o clube recusou assinar o chamado <strong>"manifesto dos clubes"</strong> que exigia a exclusão de atletas negros e analfabetos. O presidente José Augusto Prestes respondeu com firmeza: o Vasco permaneceria fiel aos seus jogadores — e à sua alma.</p>
+  <p>Esse ato de coragem rendeu ao Vasco o título eterno de <em>clube do povo</em>.</p>
+</div>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <span class="section-label">Cronologia</span>
+  <h2 class="section-title reveal">Uma Jornada de <em>Glórias</em></h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-year">1898</div>
+      <div class="timeline-event">Fundação</div>
+      <div class="timeline-desc">Imigrantes portugueses fundam o Clube de Regatas Vasco da Gama na Baía de Guanabara, Rio de Janeiro.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1924</div>
+      <div class="timeline-event">O Ato de Coragem</div>
+      <div class="timeline-desc">Campeão carioca com atletas negros e operários, o clube se recusa a assinar o manifesto racista e muda a história do futebol brasileiro.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1927</div>
+      <div class="timeline-event">Inauguração de São Januário</div>
+      <div class="timeline-desc">O estádio mais moderno da América Latina é inaugurado. Construído em apenas 295 dias, causou espanto no mundo inteiro.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1958</div>
+      <div class="timeline-event">Primeiro Campeonato Brasileiro</div>
+      <div class="timeline-desc">O Vasco conquista seu primeiro título brasileiro no torneio Rio-São Paulo, consolidando-se como potência nacional.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1974</div>
+      <div class="timeline-event">Era Roberto Dinamite</div>
+      <div class="timeline-desc">O maior ídolo da história do clube estreia. Roberto Dinamite se tornaria o maior artilheiro da história do Vasco, com mais de 700 gols.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1997</div>
+      <div class="timeline-event">Copa Libertadores</div>
+      <div class="timeline-desc">O Gigante da Colina conquista a Copa Libertadores da América, o maior título do futebol sul-americano.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1998</div>
+      <div class="timeline-event">Copa Mercosul &amp; Vice-Mundial</div>
+      <div class="timeline-desc">O Vasco chega à final do Mundial de Clubes, enfrentando o Real Madrid. Uma campanha épica que parou o Brasil.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2000</div>
+      <div class="timeline-event">Tetracampeão Brasileiro</div>
+      <div class="timeline-desc">Conquista seu quarto e mais recente título do Campeonato Brasileiro, com uma geração brilhante de jogadores.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2023</div>
+      <div class="timeline-event">Retorno à Elite</div>
+      <div class="timeline-desc">Após superar adversidades, o Vasco retorna à Série A com força, ânimo renovado e São Januário rugindo novamente.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<div class="manifesto reveal">
+  <blockquote>
+    O Club de Regatas Vasco da Gama não abandona os seus atletas e não admite que critérios de raça ou classe social determinem quem pode vencer no futebol.
+  </blockquote>
+  <cite>— O espírito de 1924, vivo até hoje</cite>
+</div>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+<!-- TÍTULOS -->
+<section id="titulos">
+  <span class="section-label">Conquistas</span>
+  <h2 class="section-title reveal">O Palmarés de um <em>Gigante</em></h2>
+  <div class="titulos-grid">
+    <div class="titulo-card reveal">
+      <span class="titulo-number">1</span>
+      <p class="titulo-name">Copa Libertadores da América</p>
+    </div>
+    <div class="titulo-card reveal">
+      <span class="titulo-number">4</span>
+      <p class="titulo-name">Campeonato Brasileiro</p>
+    </div>
+    <div class="titulo-card reveal">
+      <span class="titulo-number">3</span>
+      <p class="titulo-name">Copa do Brasil</p>
+    </div>
+    <div class="titulo-card reveal">
+      <span class="titulo-number">24</span>
+      <p class="titulo-name">Campeonato Carioca</p>
+    </div>
+    <div class="titulo-card reveal">
+      <span class="titulo-number">1</span>
+      <p class="titulo-name">Copa Mercosul</p>
+    </div>
+    <div class="titulo-card reveal">
+      <span class="titulo-number">1</span>
+      <p class="titulo-name">Copa Master</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+<!-- LENDAS -->
+<section id="lendas">
+  <span class="section-label">Imortais</span>
+  <h2 class="section-title reveal">As <em>Lendas</em> da Colina</h2>
+  <div class="lendas-grid">
+    <div class="lenda-card reveal">
+      <p class="lenda-name">Roberto Dinamite</p>
+      <p class="lenda-pos">ATACANTE · 1971–1993</p>
+      <p class="lenda-desc">O maior ídolo da história. Mais de 700 gols, inúmeros títulos e uma devoção ao clube que vai além do futebol. O eterno Gigante.</p>
+    </div>
+    <div class="lenda-card reveal">
+      <p class="lenda-name">Romário</p>
+      <p class="lenda-pos">ATACANTE · 1985–2008 (2 períodos)</p>
+      <p class="lenda-desc">Campeão mundial com o Brasil e tricampeão carioca com o Vasco. Um dos maiores finalizadores que o futebol já viu.</p>
+    </div>
+    <div class="lenda-card reveal">
+      <p class="lenda-name">Edmundo</p>
+      <p class="lenda-pos">ATACANTE · 1993–2004 (3 períodos)</p>
+      <p class="lenda-desc">"O Animal". Talento único e paixão avassaladora. Peça central da geração que conquistou a Libertadores em 1997.</p>
+    </div>
+    <div class="lenda-card reveal">
+      <p class="lenda-name">Vovô</p>
+      <p class="lenda-pos">GOLEIRO · 1920s</p>
+      <p class="lenda-desc">Primeiro grande ídolo negro do futebol carioca. Símbolo vivo da luta do Vasco contra o racismo no esporte brasileiro.</p>
+    </div>
+    <div class="lenda-card reveal">
+      <p class="lenda-name">Eurico Miranda</p>
+      <p class="lenda-pos">DIRIGENTE · 1980–2018</p>
+      <p class="lenda-desc">Figura controversa e apaixonada. Presidente que construiu gerações vitoriosas e defendeu o clube com unhas e dentes.</p>
+    </div>
+    <div class="lenda-card reveal">
+      <p class="lenda-name">Juninho Pernambucano</p>
+      <p class="lenda-pos">MEIA · 1998–2001</p>
+      <p class="lenda-desc">Maestro do time campeão da Libertadores. Suas cobranças de falta se tornaram lendárias. Um craque de classe mundial.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+<!-- ESTÁDIO -->
+<section id="estadio">
+  <div class="estadio-block">
+    <div class="estadio-visual reveal">
+      <div class="estadio-box">
+        <span class="estadio-icon">🏟</span>
+        <p class="estadio-name">São Januário</p>
+        <p class="estadio-cap">INAUGURADO EM 21 DE ABRIL DE 1927 · 21.000 LUGARES</p>
+      </div>
+    </div>
+    <div class="estadio-text reveal">
+      <span class="section-label">A Casa Sagrada</span>
+      <h2 class="section-title">São Januário — <em>Templo</em> da Colina</h2>
+      <p>Inaugurado em 1927, o Estádio São Januário foi, por décadas, o maior e mais moderno estádio da América Latina. Construído com a força e o orgulho da comunidade portuguesa do Rio de Janeiro em apenas 295 dias.</p>
+      <p>Mais do que um campo de futebol, São Januário é patrimônio histórico e cultural do Brasil. Sediou eventos históricos, incluindo discursos do presidente Getúlio Vargas e jogos de seleções mundiais.</p>
+      <p>A atmosfera do estádio quando a torcida vascaína canta em uníssono é uma das experiências mais arrepiantes do futebol brasileiro.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-title">Sempre Vasco</p>
+  <p class="footer-sub">1898 — Para Sempre · Club de Regatas Vasco da Gama</p>
+  <div style="margin-top:2rem; color:rgba(201,168,76,0.3); font-family:'Bebas Neue',sans-serif; letter-spacing:0.4em; font-size:0.65rem;">
+    ✠ GIGANTE DA COLINA ✠
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for reveal animations
+  const revealEls = document.querySelectorAll('.reveal, .timeline-item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  revealEls.forEach(el => observer.observe(el));
+
+  // Stagger title cards
+  const cards = document.querySelectorAll('.titulo-card.reveal, .lenda-card.reveal');
+  const cardObs = new IntersectionObserver((entries) => {
+    let delay = 0;
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), delay);
+        delay += 80;
+        cardObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  cards.forEach(el => cardObs.observe(el));
+</script>
+</body>
+</html>
